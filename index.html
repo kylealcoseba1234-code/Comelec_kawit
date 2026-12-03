@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KY0SP0CV0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-0KY0SP0CV0');
-  </script>
-
-
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d4b">
@@ -155,6 +143,15 @@
     .muted { color: var(--muted); }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 25px; border: 1px solid transparent; background: var(--olive-dark); color: #fffdf8; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: .25s ease; }
     .btn:hover { background: var(--ink); transform: translateY(-2px); }
+    .btn-hero {
+      background: #8fc3b0;
+      color: #102f3a;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .24);
+    }
+    .btn-hero:hover {
+      background: #a6d5c4;
+      color: #102f3a;
+    }
 
     /* TOPBAR */
     .topbar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
@@ -163,7 +160,7 @@
     .brand strong { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
     .brand span { margin-top: 4px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
 
-    /* HERO SLIDESHOW (HIDDEN CONTROLS, AUTOMATIC LOOPING) */
+    /* HERO SLIDESHOW */
     .hero { min-height: 760px; display: flex; align-items: center; position: relative; color: white; overflow: hidden; background: #153d4a; }
     .hero-slides { position: absolute; inset: 0; z-index: 0; }
     .hero-slide {
@@ -191,7 +188,8 @@
     .hero-content { position: relative; z-index: 2; padding: 160px 0 110px; }
     .hero .eyebrow { color: #b8d8cc; }
     .hero .lead { margin-bottom: 30px; }
-    .hero-note { margin-top: 45px; display: flex; align-items: center; gap: 14px; color: rgba(240,249,246,.78); font-size: 11px; letter-spacing: .04em; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .hero-note { margin-top: 40px; display: flex; align-items: center; gap: 14px; color: rgba(240,249,246,.78); font-size: 11px; letter-spacing: .04em; }
     .hero-note:before { content: ''; width: 44px; height: 1px; background: #8fc3b0; }
 
     .intro { padding: 120px 0 112px; background: #edf4f1; }
@@ -276,7 +274,7 @@
     .location-copy p { line-height: 1.9; font-size: 15px; }
     .location-pin { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; padding: 15px 18px; border: 1px solid rgba(24,57,70,.18); font-size: 12px; color: #28644f; }
 
-    /* MODELS — PORTRAIT FULL-HOUSE SHOWCASE (UNCROPPED FULL EXTERIOR & FLOOR PLAN) */
+    /* MODELS — PORTRAIT FULL-HOUSE SHOWCASE */
     .models { background: var(--paper); }
     .models .wrap { width: min(1360px, calc(100% - 36px)); }
     .model-note { padding: 20px 24px; background: #edf4f1; color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 40px; }
@@ -388,7 +386,7 @@
     .unit-spec span { display: block; color: var(--muted); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; margin-top: 2px; }
     .unit-body p { font-size: 13.5px; line-height: 1.75; margin: 0; color: #4f696d; }
 
-    /* SHARED LARGE SLIDESHOW FRAME FOR INTERIORS & NEAREST LANDMARKS */
+    /* SHARED LARGE SLIDESHOW FRAME */
     .showcase-frame {
       position: relative;
       height: 560px;
@@ -514,7 +512,7 @@
     .interiors { background: #edf4f1; }
     .landmarks { background: var(--paper); }
 
-    /* CREATIVE AMENITIES SHOWCASE (6 PICS SLIDESHOW + CARDS) */
+    /* CREATIVE AMENITIES SHOWCASE */
     .amenities, .contact { background: #173f4d; color: var(--cream); position: relative; overflow: hidden; }
     .amenities:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,57,65,.96), rgba(17,57,65,.84)), url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80') center/cover; opacity: .9; }
     .amenities .wrap { position: relative; z-index: 1; }
@@ -671,6 +669,57 @@
     .form-status.error { display: block; background: #f7e9e5; color: #8b3d2d; }
     .fine-print { margin-top: 13px; text-align: center; color: #888b82; font-size: 10px; }
 
+    /* POP-UP INQUIRY MODAL ("REACH OUT WITH US") */
+    .inquiry-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 35, 44, .72);
+      backdrop-filter: blur(5px);
+      padding: 18px;
+    }
+    .inquiry-modal.is-open {
+      display: flex;
+    }
+    .inquiry-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 34px 36px;
+      border: 1px solid rgba(24,57,70,.16);
+      box-shadow: 0 28px 80px rgba(10, 28, 36, .35);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      color: var(--ink);
+    }
+    .inquiry-modal-dialog .btn {
+      width: 100%;
+      background: #28644f;
+    }
+    .inquiry-modal-dialog .btn:hover {
+      background: #183946;
+    }
+
     footer { background: #102f3a; color: #c4c8bf; padding: 35px 0; font-size: 11px; }
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
     footer strong { color: white; font-family: var(--serif); font-size: 19px; font-weight: 400; }
@@ -709,7 +758,7 @@
       .showcase-controls { width: 100%; justify-content: space-between; }
       .location-art { min-height: 330px; order: 2; }
       .contact-grid { gap: 38px; }
-      .form-card { padding: 25px 20px; }
+      .form-card, .inquiry-modal-dialog { padding: 25px 20px; }
       .field-grid { grid-template-columns: 1fr; gap: 0; }
       .footer-row { align-items: flex-start; flex-direction: column; }
     }
@@ -760,6 +809,9 @@
         <span class="eyebrow">Comelec Village · Masaito Homes</span>
         <h1>The best days are made of little things.</h1>
         <p class="lead">You've spent so much time building a life for the people you love. Maybe the next chapter is finding a place where all those little moments can happen—one ordinary, beautiful day at a time.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-hero" onclick="openInquiryModal()">Reach Out With Us <span>↗</span></button>
+        </div>
         <div class="hero-note">A quieter kind of everyday, in Kawit, Cavite</div>
       </div>
     </section>
@@ -862,7 +914,7 @@
           <p>Some of the best parts of coming home happen just beyond your front door. Picture active afternoons on the court, children making memories at the playground, and peaceful walks through landscaped green pockets.</p>
         </div>
 
-        <!-- CREATIVE AMENITIES PHOTO SLIDESHOW (ALL 6 AMENITIES) -->
+        <!-- CREATIVE AMENITIES PHOTO SLIDESHOW -->
         <div class="amenity-showcase reveal" id="amenityShowcase">
           <div class="amenity-slide is-active">
             <img src="https://drive.google.com/thumbnail?id=1BIb3uKTGIc4vtjRKez-at78l4O8lrUrW&sz=w1600" alt="Basketball Court">
@@ -1251,7 +1303,7 @@
       </div>
     </section>
 
-    <!-- SINGLE LARGE INTERIOR SLIDE FRAME WITH ENHANCED PHOTOS & MINIMAL BUTTONS -->
+    <!-- SINGLE LARGE INTERIOR SLIDE FRAME -->
     <section class="section interiors" id="interiors">
       <div class="wrap">
         <div class="section-head reveal">
@@ -1345,7 +1397,7 @@
       </div>
     </section>
 
-    <!-- NEAREST LANDMARKS IN KAWIT — LARGE FRAME WITH MINIMAL SLIDE BUTTONS -->
+    <!-- NEAREST LANDMARKS IN KAWIT -->
     <section class="section landmarks" id="landmarks">
       <div class="wrap">
         <div class="section-head reveal">
@@ -1457,13 +1509,16 @@
           <h2>Let's find out if this could feel like home.</h2>
           <p>Tell us a little about what you're looking for. Whether you're just starting to explore or already planning a visit, we're here to help you get the information you need.</p>
           <p>Share your details and the team can get back to you about available homes, updated computations, and how to arrange a visit.</p>
+          <div style="margin-top: 24px;">
+            <button type="button" class="btn btn-hero" onclick="openInquiryModal()">Reach Out With Us <span>↗</span></button>
+          </div>
           <div class="contact-promise">A friendly conversation. Clear information. No need to rush your decision.</div>
         </div>
 
         <div class="form-card reveal">
           <h3>Let's start a conversation.</h3>
           <p>Fill in the details below and our team can reach out to you.</p>
-          <form id="leadForm">
+          <form id="leadForm" data-lead-form>
             <div class="field">
               <label for="name">Full name *</label>
               <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="100">
@@ -1474,8 +1529,8 @@
                 <input id="phone" name="phone" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" required maxlength="20">
               </div>
               <div class="field">
-                <label for="email">Email address</label>
-                <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" maxlength="120">
+                <label for="email">Email address *</label>
+                <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required maxlength="120">
               </div>
             </div>
             <div class="field-grid">
@@ -1510,15 +1565,84 @@
               <label for="message">Anything you'd like us to know?</label>
               <textarea id="message" name="message" placeholder="For example: I'd like to know the requirements or schedule a site visit." maxlength="1000"></textarea>
             </div>
-            <label class="consent"><input type="checkbox" id="consent" required><span>I agree that the sales team may use the contact information I provide to respond to this inquiry. I understand that I can ask about the handling of my information.</span></label>
-            <button class="btn" id="submitBtn" type="submit">Send my inquiry <span>↗</span></button>
-            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+            <label class="consent"><input type="checkbox" name="consent" required><span>I agree that the sales team may use the contact information I provide to respond to this inquiry. I understand that I can ask about the handling of my information.</span></label>
+            <button class="btn" type="submit">Send my inquiry <span>↗</span></button>
+            <div class="form-status" role="status" aria-live="polite"></div>
             <div class="fine-print">Your details will be used to respond to your inquiry.</div>
           </form>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- POP-UP INQUIRY MODAL ("REACH OUT WITH US") -->
+  <div
+    id="inquiryModal"
+    class="inquiry-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="inquiry-modal-dialog">
+      <button type="button" class="modal-close" onclick="closeInquiryModal()" aria-label="Close inquiry modal">&times;</button>
+      <span class="eyebrow">Comelec Village · Kawit, Cavite</span>
+      <h3 id="modalTitle" style="font-size: 32px; margin: 10px 0 8px;">Reach Out With Us</h3>
+      <p style="color: var(--muted); font-size: 13.5px; margin-bottom: 22px;">Share your details below to receive sample computations, available units, and site viewing schedules.</p>
+
+      <form id="modalLeadForm" data-lead-form>
+        <div class="field">
+          <label for="modalName">Full name *</label>
+          <input id="modalName" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="100">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="modalPhone">Mobile number *</label>
+            <input id="modalPhone" name="phone" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" required maxlength="20">
+          </div>
+          <div class="field">
+            <label for="modalEmail">Email address *</label>
+            <input id="modalEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required maxlength="120">
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="modalInterest">What are you interested in?</label>
+            <select id="modalInterest" name="interest">
+              <option value="">Select one</option>
+              <option>Chesca Basic</option>
+              <option>Chesca Expanded</option>
+              <option>Audrey Basic</option>
+              <option>Audrey Expanded</option>
+              <option>Dana Basic</option>
+              <option>Era</option>
+              <option>Felicity</option>
+              <option>Other available models</option>
+              <option>I'm still exploring</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modalBudget">Preferred budget range</label>
+            <select id="modalBudget" name="budget">
+              <option value="">Select one</option>
+              <option>I'd like to discuss my options</option>
+              <option>Below ₱2 million</option>
+              <option>₱2 million – ₱3 million</option>
+              <option>₱3 million – ₱4 million</option>
+              <option>₱4 million and above</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="modalMessage">Anything you'd like us to know?</label>
+          <textarea id="modalMessage" name="message" placeholder="For example: I'd like to know the requirements or schedule a site visit." maxlength="1000"></textarea>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that the sales team may use the contact information I provide to respond to this inquiry. I understand that I can ask about the handling of my information.</span></label>
+        <button class="btn" type="submit">Send my inquiry <span>↗</span></button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <div class="fine-print">Your details will be used to respond to your inquiry.</div>
+      </form>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap">
@@ -1532,7 +1656,30 @@
   </footer>
 
   <script>
-    const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbybJzccuBegSoVh_EUX6E57qkuIKtEhGx4XL1lHlb4oXDprcah9RWvOWqurRDz2pArL0Q/exec';
+    // Optional fallback URL para sa Vercel; kapag nasa Google Apps Script (/exec), automatic na gumagamit ng google.script.run
+    const APPS_SCRIPT_WEB_APP_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    function openInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      if (!modal) return;
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('inquiryModal').addEventListener('click', function (e) {
+      if (e.target.id === 'inquiryModal') closeInquiryModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeInquiryModal();
+    });
 
     // Preloader controller
     (function () {
@@ -1560,7 +1707,7 @@
       setTimeout(dismissPreloader, 1500);
     })();
 
-    // Hero automatic looping slideshow (3.5-second interval, hidden controls)
+    // Hero automatic looping slideshow (3.5-second interval)
     (function () {
       const slides = document.querySelectorAll('#heroSlides .hero-slide');
       if (slides.length <= 1) return;
@@ -1594,7 +1741,7 @@
       setInterval(() => goToSlide(idx + 1), 3500);
     })();
 
-    // Helper for Large Showcase Sliders (Interiors & Nearest Landmarks)
+    // Helper for Large Showcase Sliders
     function initShowcaseSlider(containerId, dotsId, prevId, nextId, intervalMs) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -1647,7 +1794,7 @@
     initShowcaseSlider('interiorShowcase', 'interiorDots', 'interiorPrev', 'interiorNext', 3600);
     initShowcaseSlider('landmarkShowcase', 'landmarkDots', 'landmarkPrev', 'landmarkNext', 3900);
 
-    // House Model Exterior <-> Floor Plan slide loop + minimal arrow controls
+    // House Model Exterior <-> Floor Plan slide loop
     document.querySelectorAll('.unit-card').forEach((card, cardIdx) => {
       const slides = card.querySelectorAll('.unit-slide');
       const dots = card.querySelectorAll('.unit-dot');
@@ -1698,61 +1845,105 @@
       resetTimer();
     });
 
-    const form = document.getElementById('leadForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const statusBox = document.getElementById('formStatus');
+    // Unified Inquiry Handler (para sa parehong Pop-up Modal at Bottom Contact Form)
+    document.querySelectorAll('form[data-lead-form]').forEach(function (formEl) {
+      formEl.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();
-      statusBox.className = 'form-status';
-      statusBox.textContent = '';
+        const submitBtn = formEl.querySelector('button[type="submit"]');
+        const statusBox = formEl.querySelector('.form-status');
+        const consentEl = formEl.querySelector('input[name="consent"]');
 
-      if (!document.getElementById('consent').checked) {
-        showStatus('Please confirm the consent checkbox before submitting.', 'error');
-        return;
-      }
+        function setStatus(message, type) {
+          if (!statusBox) return;
+          statusBox.textContent = message;
+          statusBox.className = 'form-status ' + type;
+        }
 
-      if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.includes('PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
-        showStatus('Please set your Google Apps Script Web App URL in APPS_SCRIPT_WEB_APP_URL before submitting.', 'error');
-        return;
-      }
-
-      const payload = {
-        name: document.getElementById('name').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        interest: document.getElementById('interest').value,
-        budget: document.getElementById('budget').value,
-        message: document.getElementById('message').value.trim(),
-        consent: document.getElementById('consent').checked
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending your inquiry…';
-
-      fetch(APPS_SCRIPT_WEB_APP_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      })
-        .then(function() {
-          showStatus('Thank you! Your inquiry has been received.', 'success');
-          form.reset();
+        function resetBtn() {
+          if (!submitBtn) return;
           submitBtn.disabled = false;
           submitBtn.innerHTML = 'Send my inquiry <span>↗</span>';
+        }
+
+        if (statusBox) {
+          statusBox.className = 'form-status';
+          statusBox.textContent = '';
+        }
+
+        if (!consentEl || !consentEl.checked) {
+          setStatus('Please confirm the consent checkbox before submitting.', 'error');
+          return;
+        }
+
+        const payload = {
+          name: (formEl.querySelector('input[name="name"]').value || '').trim(),
+          phone: (formEl.querySelector('input[name="phone"]').value || '').trim(),
+          email: (formEl.querySelector('input[name="email"]').value || '').trim(),
+          interest: formEl.querySelector('select[name="interest"]').value || '',
+          budget: formEl.querySelector('select[name="budget"]').value || '',
+          message: (formEl.querySelector('textarea[name="message"]').value || '').trim(),
+          consent: consentEl.checked
+        };
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending your inquiry…';
+        }
+
+        function onSuccess(res) {
+          resetBtn();
+          if (res && res.ok === false) {
+            setStatus(res.message || 'Unable to send inquiry.', 'error');
+            return;
+          }
+          const emailNote = (res && res.emailStatus) ? ' (' + res.emailStatus + ')' : '';
+          setStatus('Thank you, ' + payload.name + '! Your inquiry has been received and a confirmation email was sent to ' + payload.email + '.' + emailNote, 'success');
+          formEl.reset();
+          if (formEl.id === 'modalLeadForm') {
+            setTimeout(() => {
+              closeInquiryModal();
+              if (statusBox) {
+                statusBox.className = 'form-status';
+                statusBox.textContent = '';
+              }
+            }, 3000);
+          }
+        }
+
+        function onError(err) {
+          resetBtn();
+          setStatus((err && err.message) ? err.message : 'Something went wrong. Please try again in a moment.', 'error');
+        }
+
+        // Direct google.script.run kapag naka-open sa Google Apps Script Web App (/exec)
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(onSuccess)
+            .withFailureHandler(onError)
+            .submitLead(payload);
+          return;
+        }
+
+        // Fallback fetch kapag naka-deploy sa external host gaya ng Vercel
+        if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.includes('PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE')) {
+          resetBtn();
+          setStatus('Please set your Google Apps Script Web App URL in APPS_SCRIPT_WEB_APP_URL before submitting.', 'error');
+          return;
+        }
+
+        fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         })
-        .catch(function(error) {
-          showStatus((error && error.message) ? error.message : 'Something went wrong. Please try again in a moment.', 'error');
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Send my inquiry <span>↗</span>';
-        });
+          .then(function () {
+            onSuccess({ ok: true });
+          })
+          .catch(onError);
+      });
     });
-
-    function showStatus(message, type) {
-      statusBox.textContent = message;
-      statusBox.className = 'form-status ' + type;
-    }
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
