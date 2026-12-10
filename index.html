@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="pRnxtlhYHYRBXg72Hi0tBT42MytJNmkqCu1fpw3QCJI" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d4b">
@@ -514,11 +513,11 @@
     .landmarks { background: var(--paper); }
 
     /* CREATIVE AMENITIES SHOWCASE */
-    .amenities, .contact { background: #173f4d; color: var(--cream); position: relative; overflow: hidden; }
+    .amenities { background: #173f4d; color: var(--cream); position: relative; overflow: hidden; }
     .amenities:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,57,65,.96), rgba(17,57,65,.84)), url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80') center/cover; opacity: .9; }
     .amenities .wrap { position: relative; z-index: 1; }
-    .amenities .eyebrow, .contact .eyebrow { color: #b8d8cc; }
-    .amenities .section-head p, .amenity p, .amenity-note, .contact-copy p { color: #c1d6d1; }
+    .amenities .eyebrow { color: #b8d8cc; }
+    .amenities .section-head p, .amenity p, .amenity-note { color: #c1d6d1; }
 
     .amenity-showcase {
       position: relative;
@@ -649,12 +648,6 @@
     details[open] summary:after { content: '−'; }
     details p { font-size: 14px; line-height: 1.8; max-width: 700px; margin: 16px 0 0; }
 
-    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; align-items: start; }
-    .contact-copy p { font-size: 15px; line-height: 1.9; max-width: 440px; }
-    .contact-promise { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(220,242,235,.22); color: #d1e3de; font-size: 12px; }
-    .form-card { padding: 38px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); border: 1px solid rgba(24,57,70,.1); }
-    .form-card h3 { font-size: 30px; }
-    .form-card > p { color: var(--muted); font-size: 13px; margin-bottom: 25px; }
     .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { margin-bottom: 16px; }
     label { display: block; margin-bottom: 7px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5f685f; }
@@ -663,8 +656,6 @@
     textarea { min-height: 95px; resize: vertical; }
     .consent { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: 11px; line-height: 1.6; margin: 5px 0 20px; }
     .consent input { width: 15px; height: 15px; margin-top: 2px; flex: 0 0 auto; }
-    .form-card .btn { width: 100%; background: #28644f; }
-    .form-card .btn:hover { background: #183946; }
     .form-status { display: none; padding: 13px 15px; margin-top: 15px; font-size: 12px; line-height: 1.6; }
     .form-status.success { display: block; background: #e9f0e7; color: #334b37; }
     .form-status.error { display: block; background: #f7e9e5; color: #8b3d2d; }
@@ -743,7 +734,7 @@
       .hero-content { padding: 140px 0 90px; }
       .intro,.section { padding: 82px 0; }
       #lifestyle { padding: 96px 0; }
-      .intro-grid,.location-grid,.contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .intro-grid,.location-grid { grid-template-columns: 1fr; gap: 30px; }
       .image-story { padding-bottom: 80px; }
       .image-story-grid { grid-template-columns: 1fr; }
       .photo,.photo-side { min-height: 340px; }
@@ -758,8 +749,7 @@
       .amenity-slide-caption, .showcase-caption { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; gap: 14px; }
       .showcase-controls { width: 100%; justify-content: space-between; }
       .location-art { min-height: 330px; order: 2; }
-      .contact-grid { gap: 38px; }
-      .form-card, .inquiry-modal-dialog { padding: 25px 20px; }
+      .inquiry-modal-dialog { padding: 25px 20px; }
       .field-grid { grid-template-columns: 1fr; gap: 0; }
       .footer-row { align-items: flex-start; flex-direction: column; }
     }
@@ -1502,78 +1492,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section contact" id="inquire">
-      <div class="wrap contact-grid">
-        <div class="contact-copy reveal">
-          <span class="eyebrow">Your next chapter starts with a hello</span>
-          <h2>Let's find out if this could feel like home.</h2>
-          <p>Tell us a little about what you're looking for. Whether you're just starting to explore or already planning a visit, we're here to help you get the information you need.</p>
-          <p>Share your details and the team can get back to you about available homes, updated computations, and how to arrange a visit.</p>
-          <div style="margin-top: 24px;">
-            <button type="button" class="btn btn-hero" onclick="openInquiryModal()">Reach Out With Us <span>↗</span></button>
-          </div>
-          <div class="contact-promise">A friendly conversation. Clear information. No need to rush your decision.</div>
-        </div>
-
-        <div class="form-card reveal">
-          <h3>Let's start a conversation.</h3>
-          <p>Fill in the details below and our team can reach out to you.</p>
-          <form id="leadForm" data-lead-form>
-            <div class="field">
-              <label for="name">Full name *</label>
-              <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="100">
-            </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="phone">Mobile number *</label>
-                <input id="phone" name="phone" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" required maxlength="20">
-              </div>
-              <div class="field">
-                <label for="email">Email address *</label>
-                <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required maxlength="120">
-              </div>
-            </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="interest">What are you interested in?</label>
-                <select id="interest" name="interest">
-                  <option value="">Select one</option>
-                  <option>Chesca Basic</option>
-                  <option>Chesca Expanded</option>
-                  <option>Audrey Basic</option>
-                  <option>Audrey Expanded</option>
-                  <option>Dana Basic</option>
-                  <option>Era</option>
-                  <option>Felicity</option>
-                  <option>Other available models</option>
-                  <option>I'm still exploring</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="budget">Preferred budget range</label>
-                <select id="budget" name="budget">
-                  <option value="">Select one</option>
-                  <option>I'd like to discuss my options</option>
-                  <option>Below ₱2 million</option>
-                  <option>₱2 million – ₱3 million</option>
-                  <option>₱3 million – ₱4 million</option>
-                  <option>₱4 million and above</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="message">Anything you'd like us to know?</label>
-              <textarea id="message" name="message" placeholder="For example: I'd like to know the requirements or schedule a site visit." maxlength="1000"></textarea>
-            </div>
-            <label class="consent"><input type="checkbox" name="consent" required><span>I agree that the sales team may use the contact information I provide to respond to this inquiry. I understand that I can ask about the handling of my information.</span></label>
-            <button class="btn" type="submit">Send my inquiry <span>↗</span></button>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <div class="fine-print">Your details will be used to respond to your inquiry.</div>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- POP-UP INQUIRY MODAL ("REACH OUT WITH US") -->
@@ -1657,8 +1575,8 @@
   </footer>
 
   <script>
-    // Optional fallback URL para sa Vercel; kapag nasa Google Apps Script (/exec), automatic na gumagamit ng google.script.run
-    const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxBG2m51ec-7lVVTObEW83Tcj6uGMl-Xax1JOmLQ-0_7dIeNL95bp4xEwnM763XX8aPnA/exec';
+    // Optional fallback URL kung ilalagay din sa Vercel; sa Apps Script Web App (/exec), automatic nang gagamit ng google.script.run
+    const APPS_SCRIPT_WEB_APP_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 
     function openInquiryModal() {
       const modal = document.getElementById('inquiryModal');
@@ -1846,7 +1764,7 @@
       resetTimer();
     });
 
-    // Unified Inquiry Handler (para sa parehong Pop-up Modal at Bottom Contact Form)
+    // Unified Inquiry Handler (para sa Pop-up Modal)
     document.querySelectorAll('form[data-lead-form]').forEach(function (formEl) {
       formEl.addEventListener('submit', function (event) {
         event.preventDefault();
